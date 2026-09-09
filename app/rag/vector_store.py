@@ -1,14 +1,19 @@
+from __future__ import annotations
+
 import json
 import threading
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import chromadb
-from sentence_transformers import SentenceTransformer
 
 from ..config import get_settings
 from .loaders import iter_supported_files, load_all
 from .splitter import TextChunk, split_documents
+
+if TYPE_CHECKING:
+    from sentence_transformers import SentenceTransformer
 
 
 class VectorStore:
@@ -26,6 +31,8 @@ class VectorStore:
 
     def _embedding_model(self) -> SentenceTransformer:
         if self._model is None:
+            from sentence_transformers import SentenceTransformer
+
             self._model = SentenceTransformer(self.settings.embedding_model)
         return self._model
 
