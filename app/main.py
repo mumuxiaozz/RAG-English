@@ -17,10 +17,13 @@ logger = logging.getLogger(__name__)
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     init_db()
-    try:
-        rag_store.rebuild()
-    except Exception:
-        logger.exception("资料库启动索引失败；应用仍将启动，可稍后手动重建索引")
+    if settings.auto_reindex_on_startup:
+        try:
+            rag_store.rebuild()
+        except Exception:
+            logger.exception("资料库启动索引失败；应用仍将启动，可稍后手动重建索引")
+    else:
+        logger.info("已跳过启动时自动重建索引，可通过知识库接口手动重建")
     yield
 
 

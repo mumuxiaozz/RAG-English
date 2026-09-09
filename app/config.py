@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     embedding_model: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
     cors_origins: str = "http://localhost:5173"
     retrieval_top_k: int = 5
+    auto_reindex_on_startup: bool = True
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
