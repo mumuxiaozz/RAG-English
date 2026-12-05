@@ -16,8 +16,15 @@ class Settings(BaseSettings):
     llm_model: str = ""
     jwt_secret: str = "change-this-secret-in-production"
     jwt_algorithm: str = "HS256"
-    access_token_expire_minutes: int = 60 * 24 * 7
+    access_token_expire_minutes: int = 15
+    refresh_token_expire_days: int = 30
     database_url: str = f"sqlite:///{(DATA_DIR / 'app.db').as_posix()}"
+    mysql_host: str = "127.0.0.1"
+    mysql_port: int = 3306
+    mysql_database: str = "cet_rag"
+    mysql_user: str = "mysql"
+    mysql_password: str = "mjq588988"
+    redis_url: str = ""
     embedding_model: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
     cors_origins: str = "http://localhost:5173"
     retrieval_top_k: int = 5
