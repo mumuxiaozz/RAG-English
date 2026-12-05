@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int = 15
     refresh_token_expire_days: int = 30
     database_url: str = f"sqlite:///{(DATA_DIR / 'app.db').as_posix()}"
-    mysql_host: str = "127.0.0.1"
+    mysql_host: str = ""
     mysql_port: int = 3306
     mysql_database: str = "cet_rag"
     mysql_user: str = "mysql"
