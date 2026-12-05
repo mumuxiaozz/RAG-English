@@ -10,5 +10,8 @@ openai>=1.60,<2.0
 pypdf>=5.1,<6.0
 chromadb>=0.6,<1.0
 sentence-transformers>=3.3,<4.0
+# Render's free Python instance does not need CUDA; use the CPU wheel to avoid
+# downloading the multi-gigabyte CUDA runtime during deployment.
+torch==2.2.2+cpu
 pytest>=8.0,<9.0
 httpx>=0.27,<1.0
